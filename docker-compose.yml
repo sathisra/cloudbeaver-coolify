@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: cloudbeaver
+    restart: unless-stopped
+    volumes:
+      - cloudbeaver_workspace:/opt/cloudbeaver/workspace
+    environment:
+      # Optional: Set your server URL
+      - CB_SERVER_URL=https://cloudbeaver.yourdomain.com
+    labels:
+      # Coolify will auto-configure these, but you can customize
+      - "coolify.managed=true"
+    # NOTE: Do NOT add ports here - Coolify handles this
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8978"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  cloudbeaver_workspace:
+    driver: local
